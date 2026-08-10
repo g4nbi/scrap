@@ -2,7 +2,6 @@ name: Scraper Manual Akunmu
 
 on:
   workflow_dispatch: 
-    # Cuma pakai ini, artinya butuh di-klik manual untuk jalan
 
 jobs:
   scrape-data:
@@ -23,7 +22,16 @@ jobs:
       - name: Jalankan Script Scraping
         run: python scraper.py
 
-      - name: Tampilkan Hasil di Output Log
+      - name: Format Hasil ke File Txt
         run: |
-          echo "=== BERIKUT ADALAH HASIL SCRAPING NYA ==="
-          cat hasil_scraping.csv
+          echo "=============================================" > hasil_output.txt
+          echo "HASIL SCRAPING LENGKAP AKUNMU.ID" >> hasil_output.txt
+          echo "=============================================" >> hasil_output.txt
+          echo "" >> hasil_output.txt
+          cat hasil_scraping.csv >> hasil_output.txt
+
+      - name: Upload File TXT Hasil Scraping
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hasil-Scraping-Akunmu
+          path: hasil_output.txt
