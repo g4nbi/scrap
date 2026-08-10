@@ -1,4 +1,4 @@
-name: Scrap
+name: Scraper Manual Akunmu
 
 on:
   workflow_dispatch: 
@@ -23,10 +23,7 @@ jobs:
       - name: Jalankan Script Scraping
         run: python scraper.py
 
-      - name: Simpan dan Upload Hasil (CSV) ke GitHub
+      - name: Tampilkan Hasil di Output Log
         run: |
-          git config --global user.name "GitHub Action Bot"
-          git config --global user.email "action@github.com"
-          git add hasil_scraping.csv
-          git commit -m "Update data manual dari Actions" || exit 0
-          git push
+          echo "=== BERIKUT ADALAH HASIL SCRAPING NYA ==="
+          cat hasil_scraping.csv
