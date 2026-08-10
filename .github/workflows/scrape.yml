@@ -1,0 +1,8 @@
+      - name: Jalankan Script Scraping
+        run: python scraper.py
+
+      - name: Upload Hasil sebagai Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Data-Akunmu
+          path: hasil_scraping.csv
